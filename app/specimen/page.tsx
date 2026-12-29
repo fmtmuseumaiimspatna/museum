@@ -100,7 +100,7 @@ function SpecimenDetailContent() {
                 <img
                   src={specimen.image_url}
                   alt={specimen.name}
-                  style={{ width: "100%", borderRadius: "8px", objectFit: "cover", maxHeight: "550px" }}
+                  style={{ width: "100%", borderRadius: "8px", objectFit: "contained", maxHeight: "550px" }}
                 />
               ) : (
                 <div className="image-placeholder" style={{ minHeight: "340px", borderRadius: "8px" }}>
