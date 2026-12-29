@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Landmark, Microscope, Mail, Phone } from "lucide-react";
 import { getSupabase, Category, Specimen } from "@/lib/supabase";
+import PageQRCode from "@/components/PageQRCode";
 
 function SpecimenDetailContent() {
   const searchParams = useSearchParams();
@@ -68,7 +69,7 @@ function SpecimenDetailContent() {
         </nav>
       </header>
 
-      <section className="section" style={{ paddingTop: "110px", minHeight: "75vh" }}>
+      <section className="section" style={{ paddingTop: "10px", minHeight: "75vh" }}>
         <a
           href="/#collections"
           className="filter"
@@ -89,7 +90,7 @@ function SpecimenDetailContent() {
               gap: "40px",
               alignItems: "start",
               background: "#fff",
-              padding: "32px",
+              padding: "6px",
               borderRadius: "12px",
               border: "1px solid rgba(0,0,0,0.08)"
             }}
@@ -136,6 +137,7 @@ function SpecimenDetailContent() {
             </div>
           </div>
         )}
+        <PageQRCode />
       </section>
 
       <footer id="contact">
