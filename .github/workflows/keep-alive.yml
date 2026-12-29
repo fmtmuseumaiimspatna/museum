@@ -1,14 +1,17 @@
-name: Keep Supabase Alive
+name: Supabase Keep Alive
+
 on:
   schedule:
-    - cron: '0 0 */3 * *'
+    - cron: "0 3 * * *"
   workflow_dispatch:
+
 jobs:
-  ping:
+  keep-alive:
     runs-on: ubuntu-latest
+
     steps:
       - name: Ping Supabase
         run: |
-          curl -X GET "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}/rest/v1/specimens?select=id&limit=1" \
-            -H "apikey: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${{ secrets.KEEP_ALIVE_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/keep-alive"
