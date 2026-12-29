@@ -4,12 +4,6 @@ import { NextResponse } from "next/server";
 export async function GET(request) {
   const authHeader = request.headers.get("authorization");
 
-  if (authHeader !== `Bearer ${process.env.KEEP_ALIVE_SECRET}`) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 }
-    );
-  }
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
