@@ -1,7 +1,16 @@
+
 "use client";
+
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Landmark, Microscope, Mail, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  Landmark,
+  Microscope,
+  Mail,
+  Phone,
+} from "lucide-react";
+
 import { getSupabase, Category, Specimen } from "@/lib/supabase";
 import PageQRCode from "@/components/PageQRCode";
 
@@ -22,45 +31,65 @@ function SpecimenDetailContent() {
     }
 
     let alive = true;
+
     async function load() {
       try {
         const db = getSupabase();
-        const { data: item, error: itemError } = await db
+
+        // Fetch specimen and category together
+        const { data, error: fetchError } = await db
           .from("specimens")
-          .select("*")
+          .select(`
+            *,
+            categories (
+              *
+            )
+          `)
           .eq("id", id)
           .single();
 
-        if (itemError) throw itemError;
+        if (fetchError) throw fetchError;
 
-        if (item && alive) {
-          setSpecimen(item);
-          if (item.category_id) {
-            const { data: cat } = await db
-              .from("categories")
-              .select("*")
-              .eq("id", item.category_id)
-              .single();
-            if (cat && alive) setCategory(cat);
-          }
+        if (alive && data) {
+          const { categories, ...specimenData } = data;
+
+          setSpecimen(specimenData as Specimen);
+          setCategory(categories as Category | null);
         }
       } catch (e) {
-        if (alive) setError(e instanceof Error ? e.message : "Specimen not found.");
+        if (alive) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Specimen not found."
+          );
+        }
       } finally {
         if (alive) setLoading(false);
       }
     }
+
     load();
-    return () => { alive = false; };
+
+    return () => {
+      alive = false;
+    };
   }, [id]);
 
   return (
     <main>
+      {/* Header */}
       <header className="site-header">
         <a className="brand" href="/">
-          <span className="brand-mark"><Landmark size={23} /></span>
-          <span><b>FMT MUSEUM</b><small>AIIMS PATNA</small></span>
+          <span className="brand-mark">
+            <Landmark size={23} />
+          </span>
+          <span>
+            <b>FMT MUSEUM</b>
+            <small>AIIMS PATNA</small>
+          </span>
         </a>
+
         <nav className="nav">
           <a href="/#collections">Collections</a>
           <a href="/#about">About</a>
@@ -69,30 +98,48 @@ function SpecimenDetailContent() {
         </nav>
       </header>
 
-      <section className="section" style={{ paddingTop: "10px", minHeight: "75vh" }}>
+      <section
+        className="section"
+        style={{
+          paddingTop: "10px",
+          minHeight: "75vh",
+        }}
+      >
         <a
           href="/#collections"
           className="filter"
-          style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "28px", textDecoration: "none" }}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            marginBottom: "28px",
+            textDecoration: "none",
+          }}
         >
-          <ArrowLeft size={16} /> Back to Collection
+          <ArrowLeft size={16} />
+          Back to Collection
         </a>
 
         {loading ? (
-          <div className="empty-state">Loading specimen details...</div>
+          <div className="empty-state">
+            Loading specimen details...
+          </div>
         ) : error || !specimen ? (
-          <div className="empty-state error">{error || "Specimen not found."}</div>
+          <div className="empty-state error">
+            {error || "Specimen not found."}
+          </div>
         ) : (
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(320px, 1fr))",
               gap: "40px",
               alignItems: "start",
               background: "#fff",
               padding: "6px",
               borderRadius: "12px",
-              border: "1px solid rgba(0,0,0,0.08)"
+              border: "1px solid rgba(0,0,0,0.08)",
             }}
           >
             <div>
@@ -100,59 +147,122 @@ function SpecimenDetailContent() {
                 <img
                   src={specimen.image_url}
                   alt={specimen.name}
-                  style={{ width: "100%", borderRadius: "8px", objectFit: "contain", maxHeight: "550px" }}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{
+                    width: "100%",
+                    borderRadius: "8px",
+                    objectFit: "contain",
+                    maxHeight: "550px",
+                  }}
                 />
               ) : (
-                <div className="image-placeholder" style={{ minHeight: "340px", borderRadius: "8px" }}>
+                <div
+                  className="image-placeholder"
+                  style={{
+                    minHeight: "340px",
+                    borderRadius: "8px",
+                  }}
+                >
                   <Microscope size={48} />
                   <span>IMAGE NOT AVAILABLE</span>
                 </div>
               )}
             </div>
 
-            <div className="detail-body ">
-              <div className="section-kicker">{category?.name || "Collection"}</div>
-              <h1 style={{ marginTop: "8px", marginBottom: "8px", fontSize: "2rem" }}>{specimen.name}</h1>
+            <div className="detail-body">
+              <div className="section-kicker">
+                {category?.name || "Collection"}
+              </div>
+
+              <h1
+                style={{
+                  marginTop: "8px",
+                  marginBottom: "8px",
+                  fontSize: "2rem",
+                }}
+              >
+                {specimen.name}
+              </h1>
+
               {specimen.catalogue_no && (
-                <div className="catalogue" style={{ marginBottom: "20px" }}>
+                <div
+                  className="catalogue"
+                  style={{ marginBottom: "20px" }}
+                >
                   CATALOGUE NO. {specimen.catalogue_no}
                 </div>
               )}
 
-              <p style={{ lineHeight: 1.75, marginBottom: "24px" }}>{specimen.description}</p>
+              <p
+                style={{
+                  lineHeight: 1.75,
+                  marginBottom: "24px",
+                }}
+              >
+                {specimen.description}
+              </p>
 
               {specimen.identifying_features && (
                 <div style={{ marginBottom: "24px" }}>
-                  <h4 style={{ marginBottom: "8px" }}>Identifying features</h4>
-                  <p style={{ lineHeight: 1.65 }}>{specimen.identifying_features}</p>
+                  <h4 style={{ marginBottom: "8px" }}>
+                    Identifying features
+                  </h4>
+                  <p style={{ lineHeight: 1.65 }}>
+                    {specimen.identifying_features}
+                  </p>
                 </div>
               )}
 
               {specimen.educational_value && (
                 <div>
-                  <h4 style={{ marginBottom: "8px" }}>Educational value</h4>
-                  <p style={{ lineHeight: 1.65 }}>{specimen.educational_value}</p>
+                  <h4 style={{ marginBottom: "8px" }}>
+                    Educational value
+                  </h4>
+                  <p style={{ lineHeight: 1.65 }}>
+                    {specimen.educational_value}
+                  </p>
                 </div>
               )}
             </div>
           </div>
         )}
+
+        {/* QR code rendered independently */}
         <PageQRCode />
       </section>
 
+      {/* Footer */}
       <footer id="contact">
         <div className="footer-brand">
           <Landmark size={25} />
+
           <div>
             <b>FMT MUSEUM</b>
-            <small>Department of Forensic Medicine &amp; Toxicology<br />All India Institute of Medical Sciences, Patna</small>
+            <small>
+              Department of Forensic Medicine &amp; Toxicology
+              <br />
+              All India Institute of Medical Sciences, Patna
+            </small>
           </div>
         </div>
+
         <div className="footer-contact">
-          <span><Mail size={15} /> fmtmuseumaiimspatna@gmail.com</span>
-          <span><Phone size={15} /> +91 8544423427</span>
+          <span>
+            <Mail size={15} />
+            fmtmuseumaiimspatna@gmail.com
+          </span>
+
+          <span>
+            <Phone size={15} />
+            +91 8544423427
+          </span>
         </div>
-        <div className="copyright">© {new Date().getFullYear()} FMT Museum, AIIMS Patna. For educational purposes only.</div>
+
+        <div className="copyright">
+          © {new Date().getFullYear()} FMT Museum, AIIMS Patna.
+          For educational purposes only.
+        </div>
       </footer>
     </main>
   );
@@ -160,7 +270,13 @@ function SpecimenDetailContent() {
 
 export default function SpecimenPage() {
   return (
-    <Suspense fallback={<div className="empty-state">Loading specimen...</div>}>
+    <Suspense
+      fallback={
+        <div className="empty-state">
+          Loading specimen...
+        </div>
+      }
+    >
       <SpecimenDetailContent />
     </Suspense>
   );
