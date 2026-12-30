@@ -39,7 +39,7 @@ export default function MuseumHome() {
   const categoryName = (id: string) => categories.find(c => c.id === id)?.name || "Collection";
   return <main>
     <header className="site-header">
-      <a className="brand" href="#"><span className="brand-mark"><Landmark size={23}/></span><span><b>FMT MUSEUM</b><small>AIIMS PATNA</small></span></a>
+      <a className="brand" href="#"><span className="brand-mark"><Landmark size={23}/></span><span><b>FMT MUSEUM</b><b className="text-gray-400">AIIMS PATNA</b></span></a>
       <nav className={mobileMenu ? "nav open" : "nav"}>
         <a href="#collections" onClick={() => setMobileMenu(false)}>Collections</a>
         <a href="#about" onClick={() => setMobileMenu(false)}>About</a>
