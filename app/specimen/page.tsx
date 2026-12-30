@@ -86,7 +86,7 @@ function SpecimenDetailContent() {
           </span>
           <span>
             <b>FMT MUSEUM</b>
-            <small>AIIMS PATNA</small>
+            <small style={{ letterSpacing: '0.55em' }}>AIIMS PATNA</small>
           </span>
         </a>
 
