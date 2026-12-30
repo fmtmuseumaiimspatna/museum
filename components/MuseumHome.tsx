@@ -105,7 +105,7 @@ export default function MuseumHome() {
                 <span>IMAGE NOT AVAILABLE</span>
               </div>
             )}
-            <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
+            <span className="card-number rounded-full">{String(index + 1).padStart(2, "0")}</span>
           </div>
           <div className="specimen-info">
             <div className="card-category">{categoryName(item.category_id)}</div>
