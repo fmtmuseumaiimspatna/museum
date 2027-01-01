@@ -208,9 +208,7 @@ function SpecimenDetailContent() {
                   <h4 style={{ marginBottom: "8px" }}>
                     Identifying features
                   </h4>
-                  <p style={{ lineHeight: 1.65, textAlign: justify; }}>
-                    {specimen.identifying_features}
-                  </p>
+                  <p style={{ lineHeight: 1.65, textAlign: "justify" }}>{specimen.identifying_features}</p>
                 </div>
               )}
 
@@ -219,9 +217,7 @@ function SpecimenDetailContent() {
                   <h4 style={{ marginBottom: "8px" }}>
                     Educational value
                   </h4>
-                  <p style={{ lineHeight: 1.65, textAlign: justify; }}>
-                    {specimen.educational_value}
-                  </p>
+                  <p style={{ lineHeight: 1.65, textAlign: "justify" }}>{specimen.educational_value}</p>
                 </div>
               )}
             </div>
