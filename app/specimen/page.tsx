@@ -242,7 +242,9 @@ function SpecimenDetailContent() {
             <small>
               Department of Forensic Medicine &amp; Toxicology
               <br />
+              <p style={{ letterSpacing: "0.028em" }}>
               All India Institute of Medical Sciences, Patna
+              </p>
             </small>
           </div>
         </div>
