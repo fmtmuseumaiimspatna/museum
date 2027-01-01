@@ -85,7 +85,7 @@ function SpecimenDetailContent() {
             <Landmark size={23} />
           </span>
           <span>
-            <b>FMT MUSEUM-001</b>
+            <b>FMT MUSEUM</b>
             <small style={{ letterSpacing: '0.55em' }}>AIIMS PATNA</small>
           </span>
         </a>
